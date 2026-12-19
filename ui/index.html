@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servisas</title>
+<style>
+:root{--bg:#0e1014;--side:#14171d;--card:#1a1e26;--card2:#222734;--text:#eef1f6;--sub:#9aa3b5;--line:#2a303c;--acc:#5b7cff;--acc2:#2a3561;--good:#2fbf71;--mid:#f0a92e;--bad:#ef5350}
+@media (prefers-color-scheme:light){:root{--bg:#f3f5f9;--side:#e9edf4;--card:#fff;--card2:#f3f5f9;--text:#141821;--sub:#5d6678;--line:#e2e6ee;--acc2:#e4e9ff}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.45 "Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;overflow:hidden;user-select:none}
+button,input,select{font:inherit;color:inherit}
+aside{width:220px;flex:none;background:var(--side);padding:18px 10px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:0 10px 16px}
+.brand img{width:32px;height:32px}
+aside button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:center;color:var(--sub)}
+aside button:hover{background:var(--card2)}
+aside button[aria-current=true]{background:var(--acc2);color:var(--text);font-weight:600}
+aside button i{font-style:normal;width:20px;text-align:center}
+aside .grow{flex:1}
+.langs{display:flex;gap:4px;padding:8px 10px}
+.langs button{padding:4px 8px;font-size:12px;font-weight:700}
+main{flex:1;overflow:auto;padding:26px 30px 40px}
+h1{font-size:24px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 18px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+.card h2{font-size:16px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat small{color:var(--sub);display:block}
+.stat b{font-size:22px;display:block;margin:2px 0}
+.bar{height:8px;border-radius:5px;background:var(--card2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--acc)}
+.btn{border:0;border-radius:10px;padding:9px 16px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.light{background:var(--acc2);color:var(--text)}
+.btn.red{background:rgba(239,83,80,.15);color:var(--bad)}
+.btn.small{padding:5px 10px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center}
+.list .it{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border:0}
+.it .t{flex:1;min-width:0}.it .t b{display:block}.it .t span{color:var(--sub);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .t b .pill{display:inline-block;font-weight:600}
+.it .sz{min-width:90px;text-align:right;font-variant-numeric:tabular-nums}
+.sw{width:42px;height:24px;border-radius:12px;background:var(--card2);border:1px solid var(--line);position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--sub);transition:.15s}
+.sw[aria-checked=true]{background:var(--good);border-color:var(--good)}.sw[aria-checked=true]::after{left:20px;background:#fff}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 8px;margin:2px 4px 0 0;background:var(--card2);color:var(--sub)}
+.pill.bad{background:rgba(239,83,80,.15);color:var(--bad)}.pill.mid{background:rgba(240,169,46,.15);color:var(--mid)}.pill.good{background:rgba(47,191,113,.15);color:var(--good)}
+.big{font-size:34px;font-weight:800;margin:0}
+pre{background:var(--card2);border-radius:10px;padding:12px;white-space:pre-wrap;font:12px/1.4 Consolas,Menlo,monospace;max-height:320px;overflow:auto;user-select:text}
+.muted{color:var(--sub);font-size:13px}
+.steps .s{display:flex;gap:8px;padding:4px 0;font-size:13px}
+.ok{color:var(--good)}.fail{color:var(--bad)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--sub);border-top-color:transparent;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px}
+@keyframes r{to{transform:rotate(360deg)}}
+.banner{background:var(--acc2);border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.hide{display:none!important}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.tool b{font-size:14.5px}.tool span{color:var(--sub);font-size:12.5px;flex:1}
+</style>
+</head>
+<body>
+<aside id="side"></aside>
+<main id="main"></main>
+<script>
+'use strict';
+const TOKEN = location.hash.slice(1);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const arr = (x) => (Array.isArray(x) ? x : []);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function api(path, body) {
+  const r = await fetch('/api/' + path, { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Servisas': TOKEN, 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+  return r.json();
+}
+const T = {
+  lt: {
+    overview: 'Apžvalga', clean: 'Valymas', startup: 'Paleidimas', procs: 'Veikiančios programos', big: 'Dideli failai', apps: 'Mano programos', fix: 'Taisymas', settings: 'Nustatymai',
+    hello: 'Kompiuterio priežiūra', helloLead: 'Išvalyk šiukšles, pagreitink paleidimą ir sutaisyk programas – be perinstaliavimo.',
+    quick: 'Greitas optimizavimas', quickD: 'Surandu ir išvalau saugias šiukšles (laikini failai, naršyklių talpykla, klaidų ataskaitos).', start: 'Pradėti', scanning: 'Ieškau…', cleaning: 'Valau…', freed: 'Atlaisvinta', nothing: 'Nieko nerasta – švaru!',
+    ram: 'Operatyvioji atmintis', uptime: 'Veikia be perkrovimo', disk: 'Diskas', free: 'laisva', battery: 'Baterija', cpu: 'Procesorius', cores: 'branduoliai', system: 'Sistema', days: 'd.', hours: 'val.',
+    restartTip: 'Kompiuteris neperkrautas jau kelias dienas. Perkrovimas atlaisvina atmintį.', diskTip: 'Diske mažai vietos. Išvalyk šiukšles ir peržiūrėk didelius failus.', appsTip: (n) => `${n} tavo programoms reikia dėmesio.`, look: 'Peržiūrėti',
+    cleanLead: 'Pažymėk, ką ištrinti. Ištrinami tik laikini ir pakartotinai sukuriami failai; naudojami failai praleidžiami.', scan: 'Ieškoti iš naujo', cleanSel: 'Išvalyti pažymėtus', files: 'failai', admin: 'Gali reikėti administratoriaus teisių',
+    junk: { temp: 'Laikini failai', wintemp: 'Windows laikini failai', trash: 'Šiukšlinė', chrome: 'Chrome talpykla', edge: 'Edge talpykla', brave: 'Brave talpykla', firefox: 'Firefox talpykla', opera: 'Opera talpykla', discord: 'Discord talpykla', teams: 'Teams talpykla', inetcache: 'Interneto talpykla', shaders: 'Žaidimų šešėliavimo talpykla', crash: 'Klaidų ataskaitos', update: 'Windows naujinimų failai', logs: 'Sistemos žurnalai', usercache: 'Programų talpykla', thumbs: 'Miniatiūros', xcode: 'Xcode laikini failai' },
+    startupLead: 'Mažiau programų paleidime = greitesnis kompiuterio įsijungimas. Išjungus programa lieka, tik nepasileidžia pati.', where: { user: 'Tik tau', all: 'Visiems vartotojams', folder: 'Paleidimo aplankas' }, none: 'Nėra.',
+    procsLead: 'Programos, kurios dabar naudoja daugiausia atminties.', end: 'Uždaryti', refresh: 'Atnaujinti', sys: 'sistema', sureEnd: (n) => `Uždaryti ${n}? Neišsaugoti darbai gali dingti.`,
+    bigLead: 'Didžiausi failai tavo aplankuose (Darbalaukis, Dokumentai, Atsisiuntimai, Vaizdo įrašai, Paveikslėliai, Muzika).', min: 'Ne mažesni nei', find: 'Ieškoti', show: 'Rodyti', del: 'Į šiukšlinę', sureDel: (n) => `Perkelti „${n}“ į šiukšlinę?`,
+    appsLead: 'Vakario programos šiame kompiuteryje. Jei programa neveikia – pirma spausk „Taisyti“. Perinstaliuoti verta tik tada, kai niekas kitas nepadeda.',
+    noApps: 'Mano programų čia neradau. Jas gali atsisiųsti iš App Store.', store: 'Atidaryti App Store', version: 'Versija', newest: 'Naujausia', running: 'Veikia',
+    repair: 'Taisyti', reset: 'Atkurti nustatymus', restore: 'Grąžinti nustatymus', reinstall: 'Perinstaliuoti', launch: 'Paleisti', folder: 'Aplankas', update: 'Atnaujinti',
+    sureReset: 'Programos nustatymai bus perkelti į atsarginę kopiją ir programa pasileis kaip nauja. Kopiją galėsi grąžinti. Tęsti?', sureReinstall: 'Atsisiųsti naujausią versiją ir paleisti diegimą?',
+    problems: { missing: 'Trūksta programos failo', damaged: 'Programos failas sugadintas', locked: 'Failas užrakintas', stuck: 'Neužbaigtas atnaujinimas', old: 'Yra naujesnė versija', bigcache: 'Didelė talpykla' }, healthy: 'Viskas gerai',
+    step: { close: 'Uždaryta programa', stuck: 'Pašalinti neužbaigto atnaujinimo failai', cache: 'Išvalyta talpykla', file: 'Patikrintas programos failas', shortcut: 'Atkurta nuoroda Pradžios meniu', reset: 'Nustatymai perkelti į kopiją', restore: 'Nustatymai grąžinti', download: 'Atsisiųsta', install: 'Paleistas diegimas', launch: 'Paleista', busy: 'Jau daroma…', find: 'Programa nerasta' },
+    fixLead: 'Sistemos taisymo įrankiai. Kai kuriems reikia administratoriaus teisių – Windows paklaus.', run: 'Vykdyti', started: 'Paleista atskirame lange.', done: 'Atlikta',
+    tool: {
+      flushdns: ['Išvalyti DNS', 'Kai neatsidaro svetainės ar internetas „lėtas“.'], explorer: ['Perkrauti Explorer', 'Kai užstrigo užduočių juosta ar darbalaukis.'], finder: ['Perkrauti Finder', 'Kai užstrigo Finder.'],
+      netreset: ['Atstatyti tinklą', 'Kai internetas visai neveikia. Po to perkrauk kompiuterį.'], sfc: ['Patikrinti sistemos failus', 'Suranda ir pataiso sugadintus Windows failus (SFC).'], dism: ['Pataisyti Windows atvaizdą', 'Kai SFC negali pataisyti (DISM, reikia interneto).'],
+      chkdsk: ['Patikrinti diską', 'Ieško disko klaidų (nekeičia failų).'], diskhealth: ['Disko sveikata', 'Rodo, ar diskas sveikas.'], battery: ['Baterijos ataskaita', 'Baterijos talpa ir susidėvėjimas.'],
+      restore: ['Sukurti atkūrimo tašką', 'Prieš didesnius pakeitimus – kad galėtum grįžti atgal.'], winupdate: ['Sistemos naujinimai', 'Atidaro naujinimų nustatymus.'], storage: ['Saugyklos nustatymai', 'Automatinis valymas (Storage Sense).'], troubleshoot: ['Trikčių šalinimas', 'Windows trikčių šalinimo įrankiai.'],
+    },
+    net: 'Interneto patikra', netD: 'Ar veikia DNS ir svetainės, koks greitis.', check: 'Patikrinti', power: 'Energijos planas', powerD: 'Didelis našumas – greičiau, bet daugiau energijos.',
+    lang: 'Kalba', about: 'Servisas – nemokama atviro kodo programa kompiuterio priežiūrai ir Vakario programų taisymui.', newVer: 'Yra nauja versija', install: 'Įdiegti', upToDate: 'Naujausia versija', checkUpd: 'Tikrinti atnaujinimus',
+    err: 'Nepavyko', needAdmin: 'Reikia administratoriaus teisių. Paleisk Servisą kaip administratorius.',
+  },
+  en: {
+    overview: 'Overview', clean: 'Clean up', startup: 'Startup', procs: 'Running programs', big: 'Large files', apps: 'My apps', fix: 'Repair', settings: 'Settings',
+    hello: 'Computer care', helloLead: 'Clean up junk, start faster and repair apps – without reinstalling.',
+    quick: 'Quick optimize', quickD: 'Finds and removes safe junk (temporary files, browser cache, crash reports).', start: 'Start', scanning: 'Looking…', cleaning: 'Cleaning…', freed: 'Freed', nothing: 'Nothing found – all clean!',
+    ram: 'Memory', uptime: 'Running without restart', disk: 'Disk', free: 'free', battery: 'Battery', cpu: 'Processor', cores: 'cores', system: 'System', days: 'd', hours: 'h',
+    restartTip: 'The computer has not been restarted for days. A restart frees memory.', diskTip: 'The disk is almost full. Clean up junk and look at large files.', appsTip: (n) => `${n} of your apps need attention.`, look: 'Look',
+    cleanLead: 'Tick what to remove. Only temporary files that can be made again are removed; files in use are skipped.', scan: 'Look again', cleanSel: 'Clean selected', files: 'files', admin: 'May need administrator rights',
+    junk: { temp: 'Temporary files', wintemp: 'Windows temporary files', trash: 'Recycle bin', chrome: 'Chrome cache', edge: 'Edge cache', brave: 'Brave cache', firefox: 'Firefox cache', opera: 'Opera cache', discord: 'Discord cache', teams: 'Teams cache', inetcache: 'Internet cache', shaders: 'Game shader cache', crash: 'Crash reports', update: 'Windows Update files', logs: 'System logs', usercache: 'App caches', thumbs: 'Thumbnails', xcode: 'Xcode build files' },
+    startupLead: 'Fewer startup apps = a faster start. Turning one off does not remove it; it just does not start by itself.', where: { user: 'Only you', all: 'All users', folder: 'Startup folder' }, none: 'None.',
+    procsLead: 'Programs using the most memory right now.', end: 'Close', refresh: 'Refresh', sys: 'system', sureEnd: (n) => `Close ${n}? Unsaved work may be lost.`,
+    bigLead: 'The largest files in your folders (Desktop, Documents, Downloads, Videos, Pictures, Music).', min: 'At least', find: 'Find', show: 'Show', del: 'To recycle bin', sureDel: (n) => `Move “${n}” to the recycle bin?`,
+    appsLead: "Vakaris' apps on this computer. If one does not work, press “Repair” first. Reinstall only when nothing else helps.",
+    noApps: 'None of my apps found here. You can get them from the App Store.', store: 'Open the App Store', version: 'Version', newest: 'Newest', running: 'Running',
+    repair: 'Repair', reset: 'Reset settings', restore: 'Restore settings', reinstall: 'Reinstall', launch: 'Open', folder: 'Folder', update: 'Update',
+    sureReset: 'The app’s settings will be moved to a backup and the app starts fresh. You can restore the backup. Continue?', sureReinstall: 'Download the newest version and start the installer?',
+    problems: { missing: 'Program file missing', damaged: 'Program file damaged', locked: 'File locked', stuck: 'Unfinished update', old: 'Newer version available', bigcache: 'Large cache' }, healthy: 'All good',
+    step: { close: 'Closed the app', stuck: 'Removed unfinished update files', cache: 'Cleared the cache', file: 'Checked the program file', shortcut: 'Made the Start menu shortcut again', reset: 'Settings moved to a backup', restore: 'Settings restored', download: 'Downloaded', install: 'Started the installer', launch: 'Opened', busy: 'Already working…', find: 'App not found' },
+    fixLead: 'System repair tools. Some need administrator rights – Windows will ask.', run: 'Run', started: 'Started in its own window.', done: 'Done',
+    tool: {
+      flushdns: ['Clear DNS', 'When websites do not open or the internet is “slow”.'], explorer: ['Restart Explorer', 'When the taskbar or desktop is stuck.'], finder: ['Restart Finder', 'When Finder is stuck.'],
+      netreset: ['Reset network', 'When the internet does not work at all. Restart afterwards.'], sfc: ['Check system files', 'Finds and fixes damaged Windows files (SFC).'], dism: ['Repair Windows image', 'When SFC cannot fix it (DISM, needs internet).'],
+      chkdsk: ['Check disk', 'Looks for disk errors (changes nothing).'], diskhealth: ['Disk health', 'Shows whether the disks are healthy.'], battery: ['Battery report', 'Battery capacity and wear.'],
+      restore: ['Create a restore point', 'Before big changes, so you can go back.'], winupdate: ['System updates', 'Opens update settings.'], storage: ['Storage settings', 'Automatic cleanup (Storage Sense).'], troubleshoot: ['Troubleshoot', 'Windows troubleshooters.'],
+    },
+    net: 'Internet check', netD: 'Do DNS and websites work, and how fast.', check: 'Check', power: 'Power plan', powerD: 'High performance is faster but uses more power.',
+    lang: 'Language', about: "Servisas is a free, open-source app for computer care and for repairing Vakaris' apps.", newVer: 'New version available', install: 'Install', upToDate: 'Up to date', checkUpd: 'Check for updates',
+    err: 'Failed', needAdmin: 'Needs administrator rights. Run Servisas as administrator.',
+  },
+  ru: {
+    overview: 'Обзор', clean: 'Очистка', startup: 'Автозагрузка', procs: 'Запущенные программы', big: 'Большие файлы', apps: 'Мои программы', fix: 'Ремонт', settings: 'Настройки',
+    hello: 'Уход за компьютером', helloLead: 'Очисти мусор, ускорь запуск и почини программы — без переустановки.',
+    quick: 'Быстрая оптимизация', quickD: 'Найду и удалю безопасный мусор (временные файлы, кэш браузеров, отчёты об ошибках).', start: 'Начать', scanning: 'Ищу…', cleaning: 'Очищаю…', freed: 'Освобождено', nothing: 'Ничего не найдено — чисто!',
+    ram: 'Оперативная память', uptime: 'Работает без перезагрузки', disk: 'Диск', free: 'свободно', battery: 'Батарея', cpu: 'Процессор', cores: 'ядер', system: 'Система', days: 'дн.', hours: 'ч',
+    restartTip: 'Компьютер не перезагружался уже несколько дней. Перезагрузка освобождает память.', diskTip: 'На диске мало места. Очисти мусор и посмотри большие файлы.', appsTip: (n) => `${n} твоим программам нужно внимание.`, look: 'Посмотреть',
+    cleanLead: 'Отметь, что удалить. Удаляются только временные файлы, которые создаются заново; занятые файлы пропускаются.', scan: 'Искать снова', cleanSel: 'Очистить отмеченное', files: 'файлов', admin: 'Могут понадобиться права администратора',
+    junk: { temp: 'Временные файлы', wintemp: 'Временные файлы Windows', trash: 'Корзина', chrome: 'Кэш Chrome', edge: 'Кэш Edge', brave: 'Кэш Brave', firefox: 'Кэш Firefox', opera: 'Кэш Opera', discord: 'Кэш Discord', teams: 'Кэш Teams', inetcache: 'Интернет-кэш', shaders: 'Кэш шейдеров игр', crash: 'Отчёты об ошибках', update: 'Файлы Windows Update', logs: 'Системные журналы', usercache: 'Кэш программ', thumbs: 'Миниатюры', xcode: 'Файлы сборки Xcode' },
+    startupLead: 'Меньше программ в автозагрузке = быстрее запуск. Выключенная программа не удаляется, просто не запускается сама.', where: { user: 'Только ты', all: 'Все пользователи', folder: 'Папка автозагрузки' }, none: 'Нет.',
+    procsLead: 'Программы, которые сейчас занимают больше всего памяти.', end: 'Закрыть', refresh: 'Обновить', sys: 'система', sureEnd: (n) => `Закрыть ${n}? Несохранённая работа может пропасть.`,
+    bigLead: 'Самые большие файлы в твоих папках (Рабочий стол, Документы, Загрузки, Видео, Изображения, Музыка).', min: 'Не меньше', find: 'Найти', show: 'Показать', del: 'В корзину', sureDel: (n) => `Переместить «${n}» в корзину?`,
+    appsLead: 'Программы Вакариса на этом компьютере. Если программа не работает — сначала нажми «Починить». Переустанавливать стоит, только если ничего не помогает.',
+    noApps: 'Моих программ здесь не найдено. Их можно скачать в App Store.', store: 'Открыть App Store', version: 'Версия', newest: 'Новейшая', running: 'Запущена',
+    repair: 'Починить', reset: 'Сбросить настройки', restore: 'Вернуть настройки', reinstall: 'Переустановить', launch: 'Запустить', folder: 'Папка', update: 'Обновить',
+    sureReset: 'Настройки программы будут перемещены в резервную копию, и программа запустится как новая. Копию можно вернуть. Продолжить?', sureReinstall: 'Скачать новейшую версию и запустить установку?',
+    problems: { missing: 'Нет файла программы', damaged: 'Файл программы повреждён', locked: 'Файл заблокирован', stuck: 'Незавершённое обновление', old: 'Есть новая версия', bigcache: 'Большой кэш' }, healthy: 'Всё в порядке',
+    step: { close: 'Программа закрыта', stuck: 'Удалены файлы незавершённого обновления', cache: 'Кэш очищен', file: 'Файл программы проверен', shortcut: 'Ярлык в меню «Пуск» создан заново', reset: 'Настройки перемещены в копию', restore: 'Настройки возвращены', download: 'Скачано', install: 'Запущена установка', launch: 'Запущено', busy: 'Уже выполняется…', find: 'Программа не найдена' },
+    fixLead: 'Инструменты восстановления системы. Некоторым нужны права администратора — Windows спросит.', run: 'Запустить', started: 'Запущено в отдельном окне.', done: 'Готово',
+    tool: {
+      flushdns: ['Очистить DNS', 'Когда сайты не открываются или интернет «медленный».'], explorer: ['Перезапустить Проводник', 'Когда зависла панель задач или рабочий стол.'], finder: ['Перезапустить Finder', 'Когда завис Finder.'],
+      netreset: ['Сбросить сеть', 'Когда интернет совсем не работает. Потом перезагрузи компьютер.'], sfc: ['Проверить системные файлы', 'Находит и чинит повреждённые файлы Windows (SFC).'], dism: ['Восстановить образ Windows', 'Когда SFC не может починить (DISM, нужен интернет).'],
+      chkdsk: ['Проверить диск', 'Ищет ошибки диска (ничего не меняет).'], diskhealth: ['Здоровье диска', 'Показывает, исправны ли диски.'], battery: ['Отчёт о батарее', 'Ёмкость и износ батареи.'],
+      restore: ['Создать точку восстановления', 'Перед большими изменениями — чтобы можно было вернуться.'], winupdate: ['Обновления системы', 'Открывает настройки обновлений.'], storage: ['Настройки хранилища', 'Автоочистка (Контроль памяти).'], troubleshoot: ['Устранение неполадок', 'Средства устранения неполадок Windows.'],
+    },
+    net: 'Проверка интернета', netD: 'Работают ли DNS и сайты, какая скорость.', check: 'Проверить', power: 'План электропитания', powerD: 'Высокая производительность — быстрее, но больше энергии.',
+    lang: 'Язык', about: 'Servisas — бесплатная программа с открытым кодом для ухода за компьютером и ремонта программ Вакариса.', newVer: 'Есть новая версия', install: 'Установить', upToDate: 'Последняя версия', checkUpd: 'Проверить обновления',
+    err: 'Не удалось', needAdmin: 'Нужны права администратора. Запусти Servisas от имени администратора.',
+  },
+};
+let LANG = new URLSearchParams(location.search).get('lang') || 'en';
+if (!T[LANG]) LANG = 'en';
+const t = (k) => T[LANG][k] ?? T.en[k] ?? k;
+const LOC = { lt: 'lt-LT', en: 'en-GB', ru: 'ru-RU' };
+const nf = (v, d = 0) => Number(v || 0).toLocaleString(LOC[LANG], { maximumFractionDigits: d });
+const size = (b) => !b ? '0 MB' : b >= 1073741824 ? nf(b / 1073741824, 1) + ' GB' : b >= 1048576 ? nf(b / 1048576, 0) + ' MB' : nf(b / 1024, 0) + ' KB';
+const upt = (s) => s >= 172800 ? `${Math.floor(s / 86400)} ${t('days')}` : `${Math.floor(s / 3600)} ${t('hours')}`;
+let STATE = null, PAGE = 'overview', JUNK = null, APPS = null;
+const PAGES = [['overview', '🏠'], ['clean', '🧹'], ['startup', '🚀'], ['procs', '📊'], ['big', '📦'], ['apps', '🧰'], ['fix', '🛠️'], ['settings', '⚙️']];
+
+function side() {
+  $('#side').innerHTML = `<div class="brand"><img src="icon.png" alt="">Servisas</div>
+    ${PAGES.map(([p, ic]) => `<button data-p="${p}" aria-current="${p === PAGE}"><i>${ic}</i>${esc(t(p))}</button>`).join('')}
+    <div class="grow"></div><div class="langs">${['lt', 'en', 'ru'].map((l) => `<button data-l="${l}" aria-current="${l === LANG}">${l.toUpperCase()}</button>`).join('')}</div>
+    <div class="muted" style="padding:0 12px">v${esc(STATE?.version || '')}</div>`;
+  $$('[data-p]').forEach((b) => (b.onclick = () => go(b.dataset.p)));
+  $$('[data-l]').forEach((b) => (b.onclick = () => { LANG = b.dataset.l; api('settings', { lang: LANG }); document.documentElement.lang = LANG; go(PAGE); }));
+}
+function go(p) { PAGE = p; side(); ({ overview, clean, startup, procs, big, apps, fix, settings })[p](); }
+const M = (html) => ($('#main').innerHTML = html);
+
+async function overview() {
+  STATE = await api('state');
+  const i = STATE.info, sysDrive = arr(STATE.drives).find((d) => d.kind === 'fixed') || STATE.drives[0];
+  const tips = [];
+  if (i.uptime > 5 * 86400) tips.push(['🔄', t('restartTip'), null]);
+  if (sysDrive && sysDrive.free / sysDrive.total < 0.12) tips.push(['💾', t('diskTip'), 'clean']);
+  M(`<h1>${esc(t('hello'))}</h1><p class="lead">${esc(t('helloLead'))}</p>
+    ${STATE.update?.newer ? `<div class="banner">⬆️ <b style="flex:1">${esc(t('newVer'))}: v${esc(STATE.update.latest)}</b><button class="btn small" id="upd">${esc(t('install'))}</button></div>` : ''}
+    <div class="card"><div class="row"><div style="flex:1"><h2 style="margin:0">✨ ${esc(t('quick'))}</h2><p class="muted" style="margin:4px 0 0">${esc(t('quickD'))}</p></div><button class="btn" id="quick">${esc(t('start'))}</button></div><div id="qres"></div></div>
+    <div class="grid">
+      <div class="stat"><small>${esc(t('system'))}</small><b style="font-size:16px">${esc(i.os || STATE.os)}</b><small>${esc(i.name || '')}</small></div>
+      <div class="stat"><small>${esc(t('cpu'))}</small><b style="font-size:15px">${esc(i.cpu || '–')}</b><small>${i.cores} ${esc(t('cores'))}</small></div>
+      <div class="stat"><small>${esc(t('ram'))}</small><b>${size(i.memUsed)} / ${size(i.memTotal)}</b><div class="bar"><i style="width:${(i.memUsed / i.memTotal) * 100}%;background:${i.memUsed / i.memTotal > 0.85 ? 'var(--bad)' : 'var(--acc)'}"></i></div></div>
+      <div class="stat"><small>${esc(t('uptime'))}</small><b>${upt(i.uptime || 0)}</b></div>
+      ${arr(STATE.drives).map((d) => `<div class="stat"><small>${esc(t('disk'))} ${esc(d.root)} ${esc(d.label)}</small><b>${size(d.free)} ${esc(t('free'))}</b><div class="bar"><i style="width:${(1 - d.free / d.total) * 100}%;background:${d.free / d.total < 0.12 ? 'var(--bad)' : 'var(--acc)'}"></i></div><small>${size(d.total)}</small></div>`).join('')}
+      ${i.battery ? `<div class="stat"><small>${esc(t('battery'))}</small><b>${i.battery.percent}% ${i.battery.plugged ? '⚡' : ''}</b></div>` : ''}
+    </div>
+    <div class="card" id="tips" ${tips.length ? '' : 'style="display:none"'}>${tips.map(([ic, txt, p]) => `<div class="it row" style="padding:6px 0"><span>${ic}</span><span style="flex:1">${esc(txt)}</span>${p ? `<button class="btn small light" data-go="${p}">${esc(t('look'))}</button>` : ''}</div>`).join('')}</div>`);
+  if ($('#upd')) $('#upd').onclick = () => api('update/install', {});
+  $$('[data-go]').forEach((b) => (b.onclick = () => go(b.dataset.go)));
+  $('#quick').onclick = async () => {
+    const b = $('#quick'); b.disabled = true; b.innerHTML = `<span class="spin"></span> ${esc(t('scanning'))}`;
+    const j = arr(await api('junk/scan', {})); JUNK = j;
+    const ids = j.filter((x) => x.safe && x.size > 0).map((x) => x.id);
+    if (!ids.length) { $('#qres').innerHTML = `<p>✅ ${esc(t('nothing'))}</p>`; b.disabled = false; b.textContent = t('start'); return; }
+    b.innerHTML = `<span class="spin"></span> ${esc(t('cleaning'))}`;
+    const r = await api('junk/clean', { ids });
+    $('#qres').innerHTML = `<p class="big ok" style="margin-top:12px">${size(r.freed)}</p><p class="muted">${esc(t('freed'))} · ${nf(r.removed)} ${esc(t('files'))}</p>`;
+    b.disabled = false; b.textContent = t('start');
+  };
+  // apps that need attention (does not wait for the rest)
+  api('apps').then((a) => { a = arr(a); APPS = a; const n = a.filter((x) => x.problems?.length).length; if (n && PAGE === 'overview') { const el = $('#tips'); el.style.display = ''; el.insertAdjacentHTML('beforeend', `<div class="it row" style="padding:6px 0"><span>🧰</span><span style="flex:1">${esc(t('appsTip')(n))}</span><button class="btn small light" id="ga">${esc(t('look'))}</button></div>`); $('#ga').onclick = () => go('apps'); } });
+}
+
+async function clean() {
+  M(`<h1>${esc(t('clean'))}</h1><p class="lead">${esc(t('cleanLead'))}</p><div class="card"><span class="spin"></span> ${esc(t('scanning'))}</div>`);
+  JUNK = arr(await api('junk/scan', {}));
+  if (PAGE !== 'clean') return;
+  const total = () => JUNK.filter((j) => $(`#j-${j.id}`)?.checked).reduce((a, j) => a + j.size, 0);
+  M(`<h1>${esc(t('clean'))}</h1><p class="lead">${esc(t('cleanLead'))}</p>
+    <div class="card"><div class="list">${JUNK.map((j) => `<label class="it"><input type="checkbox" id="j-${j.id}" ${j.safe && j.size > 0 ? 'checked' : ''} ${j.size ? '' : 'disabled'}><div class="t"><b>${esc(t('junk')[j.id] || j.id)}</b><span>${nf(j.files)} ${esc(t('files'))}${['update', 'logs', 'wintemp'].includes(j.id) ? ' · ' + esc(t('admin')) : ''}</span></div><div class="sz">${size(j.size)}</div></label>`).join('')}</div></div>
+    <div class="row"><button class="btn" id="go">${esc(t('cleanSel'))} (<span id="tot"></span>)</button><button class="btn light" id="re">${esc(t('scan'))}</button><span id="res" style="margin-left:10px"></span></div>`);
+  const upd = () => ($('#tot').textContent = size(total()));
+  $$('input[type=checkbox]').forEach((c) => (c.onchange = upd)); upd();
+  $('#re').onclick = clean;
+  $('#go').onclick = async () => {
+    const ids = JUNK.filter((j) => $(`#j-${j.id}`).checked).map((j) => j.id);
+    if (!ids.length) return;
+    $('#go').disabled = true; $('#res').innerHTML = `<span class="spin"></span> ${esc(t('cleaning'))}`;
+    const r = await api('junk/clean', { ids });
+    $('#res').innerHTML = `<b class="ok">${esc(t('freed'))}: ${size(r.freed)}</b>`;
+    setTimeout(() => PAGE === 'clean' && clean(), 1800);
+  };
+}
+
+async function startup() {
+  const list = arr(await api('startup'));
+  M(`<h1>${esc(t('startup'))}</h1><p class="lead">${esc(t('startupLead'))}</p><div class="card"><div class="list">${list.map((s) => `<div class="it"><div class="t"><b>${esc(s.name)}</b><span title="${esc(s.command)}">${esc(t('where')[s.where])} · ${esc(s.command)}</span></div><button class="sw" role="switch" aria-checked="${s.on}" data-id="${esc(s.id)}" title="${s.admin ? esc(t('admin')) : ''}"></button></div>`).join('') || `<p class="muted">${esc(t('none'))}</p>`}</div></div>`);
+  $$('.sw').forEach((b) => (b.onclick = async () => {
+    const on = b.getAttribute('aria-checked') !== 'true';
+    const r = await api('startup', { id: b.dataset.id, on });
+    if (r.error) return alert(r.error === 'admin' ? t('needAdmin') : t('err') + ': ' + r.error);
+    b.setAttribute('aria-checked', on);
+  }));
+}
+
+async function procs() {
+  const list = arr(await api('procs'));
+  const max = Math.max(1, ...list.map((p) => p.mem));
+  M(`<h1>${esc(t('procs'))}</h1><p class="lead">${esc(t('procsLead'))}</p><div class="card"><div class="row" style="justify-content:flex-end"><button class="btn small light" id="rf">↻ ${esc(t('refresh'))}</button></div><div class="list">${list.map((p) => `<div class="it"><div class="t"><b>${esc(p.name)}${p.count > 1 ? ` <span class="pill">×${p.count}</span>` : ''}</b><span>${esc(p.path)}</span><div class="bar" style="max-width:320px"><i style="width:${(p.mem / max) * 100}%"></i></div></div><div class="sz">${size(p.mem)}</div>${p.crit ? `<span class="pill">${esc(t('sys'))}</span>` : `<button class="btn small red" data-n="${esc(p.name)}">${esc(t('end'))}</button>`}</div>`).join('')}</div></div>`);
+  $('#rf').onclick = procs;
+  $$('[data-n]').forEach((b) => (b.onclick = async () => { if (!confirm(t('sureEnd')(b.dataset.n))) return; const r = await api('procs/end', { name: b.dataset.n }); if (r.error) alert(t('err')); procs(); }));
+}
+
+async function big(minMB = 200) {
+  M(`<h1>${esc(t('big'))}</h1><p class="lead">${esc(t('bigLead'))}</p><div class="card row"><span>${esc(t('min'))}</span><select id="min">${[100, 200, 500, 1000, 4000].map((m) => `<option value="${m}" ${m === minMB ? 'selected' : ''}>${m >= 1000 ? m / 1000 + ' GB' : m + ' MB'}</option>`).join('')}</select><button class="btn" id="fd">${esc(t('find'))}</button></div><div id="bl"><div class="card"><span class="spin"></span> ${esc(t('scanning'))}</div></div>`);
+  $('#fd').onclick = () => big(+$('#min').value);
+  const r = await api('big', { minMB });
+  if (PAGE !== 'big') return;
+  $('#bl').innerHTML = `<div class="card"><div class="list">${arr(r.files).map((f) => `<div class="it"><div class="t"><b>${esc(f.path.split(/[\\/]/).pop())}</b><span>${esc(f.path)} · ${new Date(f.mod * 1000).toLocaleDateString(LOC[LANG])}</span></div><div class="sz">${size(f.size)}</div><button class="btn small light" data-show="${esc(f.path)}">${esc(t('show'))}</button><button class="btn small red" data-del="${esc(f.path)}">${esc(t('del'))}</button></div>`).join('') || `<p class="muted">${esc(t('none'))}</p>`}</div></div>`;
+  $$('[data-show]').forEach((b) => (b.onclick = () => api('reveal', { path: b.dataset.show })));
+  $$('[data-del]').forEach((b) => (b.onclick = async () => { if (!confirm(t('sureDel')(b.dataset.del.split(/[\\/]/).pop()))) return; const x = await api('big/delete', { path: b.dataset.del }); if (x.error) alert(t('err')); else b.closest('.it').remove(); }));
+}
+
+async function apps() {
+  M(`<h1>${esc(t('apps'))}</h1><p class="lead">${esc(t('appsLead'))}</p><div class="card"><span class="spin"></span> ${esc(t('scanning'))}</div>`);
+  APPS = arr(await api('apps'));
+  if (PAGE !== 'apps') return;
+  if (!APPS.length) { M(`<h1>${esc(t('apps'))}</h1><p class="lead">${esc(t('appsLead'))}</p><div class="card"><p>${esc(t('noApps'))}</p><a class="btn" href="https://vakajank-cy.github.io/vakajank-cy-github-io/store/" target="_blank">${esc(t('store'))}</a></div>`); return; }
+  M(`<h1>${esc(t('apps'))}</h1><p class="lead">${esc(t('appsLead'))}</p>${APPS.map((a, k) => `<div class="card">
+      <div class="row"><div style="flex:1"><h2 style="margin:0">${esc(a.name)} ${a.running ? `<span class="pill good">● ${esc(t('running'))}</span>` : ''}</h2>
+        <span class="muted">${esc(t('version'))}: ${esc(a.version || '?')}${a.latest ? ` · ${esc(t('newest'))}: ${esc(a.latest)}` : ''} · ${esc(a.exe || a.dir)}</span>
+        <div>${a.problems?.length ? a.problems.map((p) => `<span class="pill ${['missing', 'damaged'].includes(p) ? 'bad' : 'mid'}">${esc(t('problems')[p] || p)}</span>`).join('') : `<span class="pill good">✓ ${esc(t('healthy'))}</span>`}</div></div></div>
+      <div class="row" style="flex-wrap:wrap;margin-top:12px">
+        <button class="btn" data-a="repair" data-k="${k}">🔧 ${esc(t('repair'))}</button>
+        ${a.problems?.includes('old') ? `<button class="btn light" data-a="reinstall" data-k="${k}">⬆️ ${esc(t('update'))}</button>` : ''}
+        <button class="btn light" data-a="launch" data-k="${k}">▶ ${esc(t('launch'))}</button>
+        <button class="btn light" data-a="folder" data-k="${k}">📁 ${esc(t('folder'))}</button>
+        ${a.data?.length ? `<button class="btn light" data-a="reset" data-k="${k}">↺ ${esc(t('reset'))}</button>` : ''}
+        ${a.backups?.length ? `<select data-b="${k}">${a.backups.map((b) => `<option value="${esc(b)}">${esc(b.split('.backup-').pop())}</option>`).join('')}</select><button class="btn light" data-a="restore" data-k="${k}">${esc(t('restore'))}</button>` : ''}
+        <button class="btn red" data-a="reinstall" data-k="${k}">${esc(t('reinstall'))}</button>
+      </div><div class="steps" id="st-${k}"></div></div>`).join('')}`);
+  $$('[data-a]').forEach((b) => (b.onclick = async () => {
+    const a = APPS[+b.dataset.k], act = b.dataset.a;
+    if (act === 'reset' && !confirm(t('sureReset'))) return;
+    if (act === 'reinstall' && !confirm(t('sureReinstall'))) return;
+    const box = $('#st-' + b.dataset.k);
+    box.innerHTML = `<div class="s"><span class="spin"></span></div>`;
+    const backup = act === 'restore' ? $(`[data-b="${b.dataset.k}"]`).value : '';
+    const steps = await api('apps/' + act, { name: a.name, backup });
+    box.innerHTML = steps.map((s) => `<div class="s"><span class="${s.ok ? 'ok' : 'fail'}">${s.ok ? '✓' : '✕'}</span><span>${esc(t('step')[s.step] || s.step)}${s.step === 'cache' && s.ok ? ' · ' + size(+s.note) : s.step === 'stuck' && s.ok ? ' · ' + esc(s.note) : s.note && !s.ok ? ' · ' + esc(s.note) : s.note && s.step === 'download' ? ' · ' + esc(s.note) : ''}</span></div>`).join('') || `<div class="s ok">✓ ${esc(t('done'))}</div>`;
+    if (['repair', 'reset', 'restore'].includes(act)) setTimeout(() => { if (PAGE === 'apps') api('apps').then((x) => { APPS = x; }); }, 500);
+  }));
+}
+
+async function fix() {
+  const [list, plans] = (await Promise.all([api('tools'), api('power')])).map(arr);
+  M(`<h1>${esc(t('fix'))}</h1><p class="lead">${esc(t('fixLead'))}</p>
+    <div class="tools">${list.map((x) => `<div class="tool"><b>${esc((t('tool')[x.id] || [x.id])[0])} ${x.admin ? '🛡️' : ''}</b><span>${esc((t('tool')[x.id] || ['', ''])[1])}</span><button class="btn small ${x.kind === 'open' ? 'light' : ''}" data-t="${x.id}">${esc(t('run'))}</button></div>`).join('')}</div>
+    <pre id="out" class="hide"></pre>
+    <div class="card" style="margin-top:14px"><div class="row"><div style="flex:1"><h2 style="margin:0">🌐 ${esc(t('net'))}</h2><span class="muted">${esc(t('netD'))}</span></div><button class="btn light" id="nt">${esc(t('check'))}</button></div><div id="nres"></div></div>
+    ${plans?.length ? `<div class="card"><h2>⚡ ${esc(t('power'))}</h2><p class="muted">${esc(t('powerD'))}</p><div class="row" style="flex-wrap:wrap">${plans.map((p) => `<button class="btn ${p.active ? '' : 'light'}" data-plan="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div></div>` : ''}`);
+  $$('[data-t]').forEach((b) => (b.onclick = async () => {
+    b.disabled = true; const old = b.textContent; b.innerHTML = '<span class="spin"></span>';
+    const r = await api('tools/run', { id: b.dataset.t });
+    b.disabled = false; b.textContent = r.ok ? '✓ ' + t('done') : '✕ ' + t('err'); setTimeout(() => (b.textContent = old), 3000);
+    const o = $('#out');
+    if (r.out && r.out !== 'started') { o.textContent = r.out; o.classList.remove('hide'); } else if (r.out === 'started') { o.textContent = t('started'); o.classList.remove('hide'); }
+    if (!r.ok && r.error) { o.textContent = r.error; o.classList.remove('hide'); }
+  }));
+  $('#nt').onclick = async () => {
+    $('#nres').innerHTML = '<span class="spin"></span>';
+    const r = await api('net');
+    $('#nres').innerHTML = `<p>DNS: <b class="${r.dns ? 'ok' : 'fail'}">${r.dns ? '✓' : '✕'}</b> ${r.dnsMs} ms · Web: <b class="${r.web ? 'ok' : 'fail'}">${r.web ? '✓' : '✕'}</b> ${r.webMs ?? '–'} ms${r.kbps ? ` · ~${nf(r.kbps * 8 / 1024, 1)} Mbit/s` : ''}</p>`;
+  };
+  $$('[data-plan]').forEach((b) => (b.onclick = async () => { await api('power', { id: b.dataset.plan }); fix(); }));
+}
+
+async function settings() {
+  M(`<h1>${esc(t('settings'))}</h1>
+    <div class="card"><h2>${esc(t('lang'))}</h2><div class="row">${['lt', 'en', 'ru'].map((l) => `<button class="btn ${l === LANG ? '' : 'light'}" data-sl="${l}">${{ lt: 'Lietuvių', en: 'English', ru: 'Русский' }[l]}</button>`).join('')}</div></div>
+    <div class="card"><h2>Servisas v${esc(STATE?.version || '')}</h2><p class="muted">${esc(t('about'))}</p><div class="row"><button class="btn light" id="cu">${esc(t('checkUpd'))}</button><span id="ur"></span></div>
+      <p class="muted" style="margin-top:12px"><a href="https://github.com/Vakajank-cy/servisas" target="_blank" style="color:var(--acc)">GitHub</a> · MIT</p></div>`);
+  $$('[data-sl]').forEach((b) => (b.onclick = () => { LANG = b.dataset.sl; api('settings', { lang: LANG }); go('settings'); }));
+  $('#cu').onclick = async () => {
+    $('#ur').innerHTML = '<span class="spin"></span>';
+    const u = await api('update/check', {});
+    $('#ur').innerHTML = u.newer ? `<b>${esc(t('newVer'))}: v${esc(u.latest)}</b> <button class="btn small" id="ui">${esc(t('install'))}</button>` : esc(u.error ? t('err') : t('upToDate'));
+    if ($('#ui')) $('#ui').onclick = () => api('update/install', {});
+  };
+}
+
+document.addEventListener('contextmenu', (e) => { if (!e.target.closest('pre')) e.preventDefault(); });
+(async () => { STATE = await api('state'); document.documentElement.lang = LANG; go('overview'); })();
+</script>
+</body>
+</html>
