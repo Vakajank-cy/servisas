@@ -17,18 +17,22 @@ jobs:
           go-version: '1.24'
       - run: go vet ./... && GOOS=windows go vet ./...
       - run: go test ./...
-      - run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w -X main.appVersion=${{ inputs.tag }}" -o Servisas.exe .
+      - run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w -X main.appVersion=${{ inputs.tag }}" -o FixKit.exe .
+      # installed copies of Servisas (the old name) look for this file when they update themselves
+      - run: cp FixKit.exe Servisas.exe
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
-          name: Servisas ${{ inputs.tag }}
+          name: FixKit ${{ inputs.tag }}
           make_latest: true
           body: |
-            **Windows:** download **Servisas.exe** and run it (Windows 10 / 11, 64-bit). No installation needed. If Windows SmartScreen appears: **More info → Run anyway**.
+            **Windows:** download **FixKit.exe** and run it (Windows 10 / 11, 64-bit). No installation needed. If Windows SmartScreen appears: **More info → Run anyway**.
 
-            **Mac:** `Servisas-x.y.z-mac-arm64.zip` (Apple chip) or `-mac-x64.zip` (Intel): unzip, then right-click Servisas → **Open** the first time.
+            **Mac:** `FixKit-x.y.z-mac-arm64.zip` (Apple chip) or `-mac-x64.zip` (Intel): unzip, then right-click FixKit → **Open** the first time.
             **Linux:** `.AppImage` (make it executable and run it) or `.deb`.
-          files: Servisas.exe
+          files: |
+            FixKit.exe
+            Servisas.exe
 
   other:
     needs: release
@@ -37,8 +41,9 @@ jobs:
       contents: write
     with:
       tag: ${{ inputs.tag }}
-      name: Servisas
-      file: Servisas
+      name: FixKit
+      file: FixKit
+      old-file: Servisas
       id: lt.vakaris.servisas
       icon: icon.png
       ldflags: "-s -w -X main.appVersion=${{ inputs.tag }}"

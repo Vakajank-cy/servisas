@@ -205,7 +205,7 @@ type Proc struct {
 
 var critical = map[string]bool{"system": true, "system idle process": true, "registry": true, "smss.exe": true, "csrss.exe": true, "wininit.exe": true, "winlogon.exe": true,
 	"services.exe": true, "lsass.exe": true, "svchost.exe": true, "dwm.exe": true, "fontdrvhost.exe": true, "memory compression": true, "secure system": true,
-	"lsaiso.exe": true, "sihost.exe": true, "ctfmon.exe": true, "conhost.exe": true, "servisas.exe": true, "msmpeng.exe": true, "spoolsv.exe": true}
+	"lsaiso.exe": true, "sihost.exe": true, "ctfmon.exe": true, "conhost.exe": true, "servisas.exe": true, "fixkit.exe": true, "msmpeng.exe": true, "spoolsv.exe": true}
 
 type pmc struct {
 	CB                                                 uint32
@@ -409,7 +409,7 @@ func runTool(id string) (string, error) {
 	case "chkdsk":
 		return "started", runAdmin("chkdsk " + strings.TrimSuffix(env("SystemDrive"), `\`) + " /scan")
 	case "restore":
-		return "started", runAdmin(`powershell -NoProfile -Command "Enable-ComputerRestore -Drive '$env:SystemDrive\'; Checkpoint-Computer -Description 'Servisas' -RestorePointType MODIFY_SETTINGS; Write-Host OK"`)
+		return "started", runAdmin(`powershell -NoProfile -Command "Enable-ComputerRestore -Drive '$env:SystemDrive\'; Checkpoint-Computer -Description 'FixKit' -RestorePointType MODIFY_SETTINGS; Write-Host OK"`)
 	case "diskhealth":
 		b, err := hidden("powershell.exe", "-NoProfile", "-Command", "Get-PhysicalDisk | Select-Object FriendlyName,MediaType,HealthStatus,OperationalStatus,@{n='SizeGB';e={[math]::Round($_.Size/1GB)}} | Format-Table -AutoSize | Out-String -Width 200").CombinedOutput()
 		return oem(b), err

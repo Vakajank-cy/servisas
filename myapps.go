@@ -37,6 +37,7 @@ type Installed struct {
 type storeApp struct {
 	ID        string `json:"id"`
 	Name      string `json:"name"`
+	Was       string `json:"was"` // the name it had before
 	Repo      string `json:"repo"`
 	Version   string `json:"version"`
 	Release   string `json:"release"`
@@ -91,6 +92,11 @@ func matchStore(name, exe string) *storeApp {
 	n, e := norm(name), norm(strings.TrimSuffix(filepath.Base(exe), filepath.Ext(exe)))
 	for _, a := range storeApps() {
 		an := norm(a.Name)
+		was := norm(a.Was)
+		if was != "" && (was == n || was == e) {
+			a := a
+			return &a
+		}
 		if an != "" && (an == n || an == e || norm(a.ID) == n || norm(a.ID) == e || norm(a.Repo) == e) {
 			a := a
 			return &a
@@ -375,7 +381,7 @@ func reinstall(name string) []RepairStep {
 		killExe(a.Exe)
 		time.Sleep(800 * time.Millisecond)
 	}
-	dir := filepath.Join(os.TempDir(), "Servisas")
+	dir := filepath.Join(os.TempDir(), "FixKit")
 	os.MkdirAll(dir, 0o755)
 	dst := filepath.Join(dir, filepath.Base(fname))
 	if err := download(url, dst); err != nil {
@@ -436,7 +442,7 @@ func copyFile(src, dst string) error {
 	return out.Close()
 }
 
-// dataDir is where Servisas keeps its own small files.
+// dataDir is where FixKit keeps its own small files.
 func dataDir() string {
 	d, err := os.UserConfigDir()
 	if err != nil {

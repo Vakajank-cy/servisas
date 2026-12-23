@@ -81,7 +81,7 @@ func (a *App) handler() http.Handler {
 	}
 	api := func(path string, f func(w http.ResponseWriter, r *http.Request)) {
 		mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
-			if r.Header.Get("X-Servisas") != a.token {
+			if r.Header.Get("X-FixKit") != a.token {
 				http.Error(w, "forbidden", 403)
 				return
 			}

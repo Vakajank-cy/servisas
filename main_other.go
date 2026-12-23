@@ -2,7 +2,7 @@
 
 package main
 
-// Servisas on a Mac or Linux computer: the same page in its own window.
+// FixKit on a Mac or Linux computer: the same page in its own window.
 
 import (
 	"encoding/json"
@@ -43,7 +43,7 @@ func main() {
 	app.extra = extraAPI
 	url, err := app.serve()
 	if err != nil {
-		os.Stderr.WriteString("Servisas: " + err.Error() + "\n")
+		os.Stderr.WriteString("FixKit: " + err.Error() + "\n")
 		os.Exit(1)
 	}
 	go updateLoop()

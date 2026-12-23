@@ -2,7 +2,7 @@
 
 package main
 
-// Servisas on a Mac or Linux computer.
+// FixKit on a Mac or Linux computer.
 
 import (
 	"bufio"
@@ -185,7 +185,7 @@ func processes() []Proc {
 		name := filepath.Base(path)
 		p := by[name]
 		if p == nil {
-			p = &Proc{Name: name, Path: path, Crit: map[string]bool{"launchd": true, "kernel_task": true, "WindowServer": true, "systemd": true, "Xorg": true, "loginwindow": true, "servisas": true, "Servisas": true}[name]}
+			p = &Proc{Name: name, Path: path, Crit: map[string]bool{"launchd": true, "kernel_task": true, "WindowServer": true, "systemd": true, "Xorg": true, "loginwindow": true, "servisas": true, "Servisas": true, "fixkit": true, "FixKit": true}[name]}
 			by[name] = p
 		}
 		p.Count++

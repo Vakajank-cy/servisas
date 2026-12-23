@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Servisas</title>
+<title>FixKit</title>
 <style>
 :root{--bg:#0e1014;--side:#14171d;--card:#1a1e26;--card2:#222734;--text:#eef1f6;--sub:#9aa3b5;--line:#2a303c;--acc:#5b7cff;--acc2:#2a3561;--good:#2fbf71;--mid:#f0a92e;--bad:#ef5350}
 @media (prefers-color-scheme:light){:root{--bg:#f3f5f9;--side:#e9edf4;--card:#fff;--card2:#f3f5f9;--text:#141821;--sub:#5d6678;--line:#e2e6ee;--acc2:#e4e9ff}}
@@ -72,7 +72,7 @@ const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => 
 const arr = (x) => (Array.isArray(x) ? x : []);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 async function api(path, body) {
-  const r = await fetch('/api/' + path, { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Servisas': TOKEN, 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const r = await fetch('/api/' + path, { method: body === undefined ? 'GET' : 'POST', headers: { 'X-FixKit': TOKEN, 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
   return r.json();
 }
 const T = {
@@ -101,7 +101,7 @@ const T = {
       restore: ['Sukurti atkūrimo tašką', 'Prieš didesnius pakeitimus – kad galėtum grįžti atgal.'], winupdate: ['Sistemos naujinimai', 'Atidaro naujinimų nustatymus.'], storage: ['Saugyklos nustatymai', 'Automatinis valymas (Storage Sense).'], troubleshoot: ['Trikčių šalinimas', 'Windows trikčių šalinimo įrankiai.'],
     },
     net: 'Interneto patikra', netD: 'Ar veikia DNS ir svetainės, koks greitis.', check: 'Patikrinti', power: 'Energijos planas', powerD: 'Didelis našumas – greičiau, bet daugiau energijos.',
-    lang: 'Kalba', about: 'Servisas – nemokama atviro kodo programa kompiuterio priežiūrai ir Vakario programų taisymui.', newVer: 'Yra nauja versija', install: 'Įdiegti', upToDate: 'Naujausia versija', checkUpd: 'Tikrinti atnaujinimus',
+    lang: 'Kalba', about: 'FixKit – nemokama atviro kodo programa kompiuterio priežiūrai ir Vakario programų taisymui.', newVer: 'Yra nauja versija', install: 'Įdiegti', upToDate: 'Naujausia versija', checkUpd: 'Tikrinti atnaujinimus',
     err: 'Nepavyko', needAdmin: 'Reikia administratoriaus teisių. Paleisk Servisą kaip administratorius.',
   },
   en: {
@@ -129,8 +129,8 @@ const T = {
       restore: ['Create a restore point', 'Before big changes, so you can go back.'], winupdate: ['System updates', 'Opens update settings.'], storage: ['Storage settings', 'Automatic cleanup (Storage Sense).'], troubleshoot: ['Troubleshoot', 'Windows troubleshooters.'],
     },
     net: 'Internet check', netD: 'Do DNS and websites work, and how fast.', check: 'Check', power: 'Power plan', powerD: 'High performance is faster but uses more power.',
-    lang: 'Language', about: "Servisas is a free, open-source app for computer care and for repairing Vakaris' apps.", newVer: 'New version available', install: 'Install', upToDate: 'Up to date', checkUpd: 'Check for updates',
-    err: 'Failed', needAdmin: 'Needs administrator rights. Run Servisas as administrator.',
+    lang: 'Language', about: "FixKit is a free, open-source app for computer care and for repairing Vakaris' apps.", newVer: 'New version available', install: 'Install', upToDate: 'Up to date', checkUpd: 'Check for updates',
+    err: 'Failed', needAdmin: 'Needs administrator rights. Run FixKit as administrator.',
   },
   ru: {
     overview: 'Обзор', clean: 'Очистка', startup: 'Автозагрузка', procs: 'Запущенные программы', big: 'Большие файлы', apps: 'Мои программы', fix: 'Ремонт', settings: 'Настройки',
@@ -157,8 +157,8 @@ const T = {
       restore: ['Создать точку восстановления', 'Перед большими изменениями — чтобы можно было вернуться.'], winupdate: ['Обновления системы', 'Открывает настройки обновлений.'], storage: ['Настройки хранилища', 'Автоочистка (Контроль памяти).'], troubleshoot: ['Устранение неполадок', 'Средства устранения неполадок Windows.'],
     },
     net: 'Проверка интернета', netD: 'Работают ли DNS и сайты, какая скорость.', check: 'Проверить', power: 'План электропитания', powerD: 'Высокая производительность — быстрее, но больше энергии.',
-    lang: 'Язык', about: 'Servisas — бесплатная программа с открытым кодом для ухода за компьютером и ремонта программ Вакариса.', newVer: 'Есть новая версия', install: 'Установить', upToDate: 'Последняя версия', checkUpd: 'Проверить обновления',
-    err: 'Не удалось', needAdmin: 'Нужны права администратора. Запусти Servisas от имени администратора.',
+    lang: 'Язык', about: 'FixKit — бесплатная программа с открытым кодом для ухода за компьютером и ремонта программ Вакариса.', newVer: 'Есть новая версия', install: 'Установить', upToDate: 'Последняя версия', checkUpd: 'Проверить обновления',
+    err: 'Не удалось', needAdmin: 'Нужны права администратора. Запусти FixKit от имени администратора.',
   },
 };
 let LANG = new URLSearchParams(location.search).get('lang') || 'en';
@@ -172,7 +172,7 @@ let STATE = null, PAGE = 'overview', JUNK = null, APPS = null;
 const PAGES = [['overview', '🏠'], ['clean', '🧹'], ['startup', '🚀'], ['procs', '📊'], ['big', '📦'], ['apps', '🧰'], ['fix', '🛠️'], ['settings', '⚙️']];
 
 function side() {
-  $('#side').innerHTML = `<div class="brand"><img src="icon.png" alt="">Servisas</div>
+  $('#side').innerHTML = `<div class="brand"><img src="icon.png" alt="">FixKit</div>
     ${PAGES.map(([p, ic]) => `<button data-p="${p}" aria-current="${p === PAGE}"><i>${ic}</i>${esc(t(p))}</button>`).join('')}
     <div class="grow"></div><div class="langs">${['lt', 'en', 'ru'].map((l) => `<button data-l="${l}" aria-current="${l === LANG}">${l.toUpperCase()}</button>`).join('')}</div>
     <div class="muted" style="padding:0 12px">v${esc(STATE?.version || '')}</div>`;
@@ -323,7 +323,7 @@ async function fix() {
 async function settings() {
   M(`<h1>${esc(t('settings'))}</h1>
     <div class="card"><h2>${esc(t('lang'))}</h2><div class="row">${['lt', 'en', 'ru'].map((l) => `<button class="btn ${l === LANG ? '' : 'light'}" data-sl="${l}">${{ lt: 'Lietuvių', en: 'English', ru: 'Русский' }[l]}</button>`).join('')}</div></div>
-    <div class="card"><h2>Servisas v${esc(STATE?.version || '')}</h2><p class="muted">${esc(t('about'))}</p><div class="row"><button class="btn light" id="cu">${esc(t('checkUpd'))}</button><span id="ur"></span></div>
+    <div class="card"><h2>FixKit v${esc(STATE?.version || '')}</h2><p class="muted">${esc(t('about'))}</p><div class="row"><button class="btn light" id="cu">${esc(t('checkUpd'))}</button><span id="ur"></span></div>
       <p class="muted" style="margin-top:12px"><a href="https://github.com/Vakajank-cy/servisas" target="_blank" style="color:var(--acc)">GitHub</a> · MIT</p></div>`);
   $$('[data-sl]').forEach((b) => (b.onclick = () => { LANG = b.dataset.sl; api('settings', { lang: LANG }); go('settings'); }));
   $('#cu').onclick = async () => {

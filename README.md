@@ -1,13 +1,13 @@
-<p align="center"><img src="icon.png" width="110" alt="Servisas icon"></p>
+<p align="center"><img src="icon.png" width="110" alt="FixKit icon"></p>
 
-<h1 align="center">Servisas</h1>
+<h1 align="center">FixKit</h1>
 
 <p align="center"><b>Computer care and repair: clean up, speed up, and fix apps without reinstalling.</b><br>
 Windows, Mac and Linux. Lithuanian, English and Russian. Free and open source.</p>
 
 <p align="center"><a href="https://github.com/Vakajank-cy/servisas/releases/latest">Download</a></p>
 
-<p align="center"><img src="docs/overview.png" width="700" alt="Servisas overview"></p>
+<p align="center"><img src="docs/overview.png" width="700" alt="FixKit overview"></p>
 
 ## What it does
 
@@ -41,8 +41,8 @@ Tools that need administrator rights open their own window, and Windows asks fir
 
 | Computer | File |
 | --- | --- |
-| Windows 10 / 11 | `Servisas.exe` (no installation) |
-| Mac | `Servisas-x.y.z-mac-arm64.zip` (Apple chip) or `-mac-x64.zip` (Intel) |
+| Windows 10 / 11 | `FixKit.exe` (no installation) |
+| Mac | `FixKit-x.y.z-mac-arm64.zip` (Apple chip) or `-mac-x64.zip` (Intel) |
 | Linux | `.AppImage` or `.deb` |
 
 ## How it works
@@ -51,13 +51,13 @@ One small Go program. On Windows it shows its page in a WebView2 window; on a Ma
 
 ```bash
 go test ./...
-GOOS=windows go build -ldflags "-H windowsgui" -o Servisas.exe .
+GOOS=windows go build -ldflags "-H windowsgui" -o FixKit.exe .
 go build .   # Mac or Linux
 ```
 
 ## Lietuviškai
 
-**Servisas** – kompiuterio priežiūra ir taisymas: šiukšlių valymas, paleidimo programos, dideli failai, veikiančios programos, energijos planas, Windows taisymo įrankiai (DNS, tinklas, SFC, DISM, diskas) ir Vakario programų taisymas be perinstaliavimo: uždaro užstrigusią programą, išvalo talpyklą, pašalina neužbaigto atnaujinimo failus, atkuria nuorodą, atstato nustatymus (su atsargine kopija). Perinstaliuoti – tik paskutinis žingsnis.
+**FixKit** – kompiuterio priežiūra ir taisymas: šiukšlių valymas, paleidimo programos, dideli failai, veikiančios programos, energijos planas, Windows taisymo įrankiai (DNS, tinklas, SFC, DISM, diskas) ir Vakario programų taisymas be perinstaliavimo: uždaro užstrigusią programą, išvalo talpyklą, pašalina neužbaigto atnaujinimo failus, atkuria nuorodą, atstato nustatymus (su atsargine kopija). Perinstaliuoti – tik paskutinis žingsnis.
 
 ## License
 

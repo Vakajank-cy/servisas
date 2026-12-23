@@ -19,7 +19,7 @@ const (
 )
 
 var (
-	assetRx  = regexp.MustCompile(`(?i)^Servisas\.exe$`)
+	assetRx  = regexp.MustCompile(`(?i)^FixKit\.exe$`)
 	upd      UpdateInfo
 	updateMu sync.Mutex
 )

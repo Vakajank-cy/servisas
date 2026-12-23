@@ -2,7 +2,7 @@
 
 package main
 
-// On a Mac or Linux computer Servisas's page opens in its own app window
+// On a Mac or Linux computer FixKit's page opens in its own app window
 // (Chrome, Edge, Chromium or Brave in "app" mode), or in the normal browser if none of those is installed.
 
 import (
@@ -114,9 +114,9 @@ func openPath(p string) {
 func pickFolder() string {
 	var outp []byte
 	if runtime.GOOS == "darwin" {
-		outp, _ = exec.Command("osascript", "-e", `POSIX path of (choose folder with prompt "Servisas")`).Output()
+		outp, _ = exec.Command("osascript", "-e", `POSIX path of (choose folder with prompt "FixKit")`).Output()
 	} else if p, err := exec.LookPath("zenity"); err == nil {
-		outp, _ = exec.Command(p, "--file-selection", "--directory", "--title=Servisas").Output()
+		outp, _ = exec.Command(p, "--file-selection", "--directory", "--title=FixKit").Output()
 	} else if p, err := exec.LookPath("kdialog"); err == nil {
 		outp, _ = exec.Command(p, "--getexistingdirectory", os.Getenv("HOME")).Output()
 	}
